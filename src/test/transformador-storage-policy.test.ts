@@ -1,9 +1,9 @@
-// @vitest-environment node
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  new URL("../../drizzle/migrations/0000_restrict_transformador_file_reads.sql", import.meta.url),
+  resolve(process.cwd(), "drizzle/migrations/0000_restrict_transformador_file_reads.sql"),
   "utf8",
 );
 const sql = migration.replace(/--[^\n]*/g, "").replace(/\s+/g, " ").trim();
