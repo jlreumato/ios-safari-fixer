@@ -7,6 +7,7 @@ import joelhoImage from "@/assets/joints/joelho.jpg";
 import ombroImage from "@/assets/joints/ombro.jpg";
 import maosImage from "@/assets/joints/maos.jpg";
 import pesImage from "@/assets/joints/pes.jpg";
+import Reveal from "@/components/fx/Reveal";
 
 const areas = [
   { label: "Quadril", image: quadrilImage, href: "/procedimentos" },
@@ -56,15 +57,16 @@ export default function ArcImageCarousel() {
   return (
     <section className="py-20 lg:py-28">
       <header className="mx-auto w-full max-w-6xl px-6 text-center">
-        <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#a3813c]">
-          Procedimentos · Áreas em evidência
-        </p>
-        <h3
-          className="mt-4 text-[clamp(2.25rem,5.5vw,4.25rem)] font-normal leading-none text-[#2a2233]"
-          style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-        >
-          Cuidado preciso, onde dói.
-        </h3>
+        <Reveal>
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold-deep">
+            Procedimentos · Áreas em evidência
+          </p>
+        </Reveal>
+        <Reveal variant="mask" className="mt-4">
+          <h3 className="font-display text-[clamp(2.25rem,5.5vw,4.25rem)] font-normal leading-[1.05] text-ink">
+            Cuidado preciso, <span className="italic text-gold">onde dói.</span>
+          </h3>
+        </Reveal>
       </header>
 
       <div className="relative mt-12">

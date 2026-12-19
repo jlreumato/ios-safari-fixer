@@ -72,7 +72,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className="hidden lg:inline-flex"
           >
-            <Button className="btn-champagne btn-glow-ring gap-2 active:scale-[0.97]">
+            <Button className="btn-champagne gap-2">
               <WhatsAppIcon size={18} />
               Agendar Consulta
             </Button>

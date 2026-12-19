@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { useInView } from "@/hooks/useInView";
+import Reveal from "@/components/fx/Reveal";
 
 const WHATSAPP_NUMBER = "5582999872509";
 
 export default function WhatsAppForm() {
-  const { ref, inView } = useInView();
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
   const [queixa, setQueixa] = useState("");
@@ -24,40 +23,37 @@ export default function WhatsAppForm() {
   };
 
   const inputCls =
-    "w-full border border-[#2a2233]/12 bg-white px-4 py-3 text-base text-[#2a2233] placeholder:text-[#6b6076]/80 outline-none transition-colors focus:border-[#a3813c]/60 focus:bg-white";
+    "w-full rounded-sm border border-ink/15 bg-white/80 px-4 py-3 text-base text-ink placeholder:text-ink-soft/70 outline-none transition-[border-color,box-shadow] duration-200 focus:border-gold focus:ring-2 focus:ring-gold/25";
 
   return (
-    <section
-      ref={ref}
-      id="agendar"
-      className={`relative py-20 sm:py-24 transition-all duration-700 ease-out ${
-        inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      }`}
-    >
+    <section id="agendar" className="relative py-20 sm:py-24">
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <div className="flex flex-col justify-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
-            Fale diretamente comigo
-          </p>
-          <h2
-            className="mt-3 text-balance text-4xl font-normal leading-[1.05] tracking-tight text-[#2a2233] sm:text-5xl"
-            style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-          >
-            Vamos conversar sobre a sua{" "}
-            <span className="italic text-[#a3813c]">dor.</span>
-          </h2>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-[#4a4152]">
-            Preencha as informações abaixo e envie diretamente para o meu WhatsApp.
-            Você receberá um retorno humano, atento e sem pressa.
-          </p>
+          <Reveal>
+            <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold-deep">
+              Fale diretamente comigo
+            </p>
+          </Reveal>
+          <Reveal variant="mask" className="mt-4">
+            <h2 className="text-balance font-display text-4xl font-normal leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+              Vamos conversar sobre a sua <span className="italic text-gold">dor.</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-ink-soft">
+              Preencha as informações abaixo e envie diretamente para o meu WhatsApp.
+              Você receberá um retorno humano, atento e sem pressa.
+            </p>
+          </Reveal>
         </div>
 
+        <Reveal delay={0.1}>
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col gap-4 border border-[#2a2233]/12 bg-white/80 p-6 backdrop-blur-sm sm:p-8"
+          className="glass-card flex flex-col gap-4 p-6 sm:p-8"
         >
           <label className="flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4a4152]">
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">
               Nome completo
             </span>
             <input
@@ -71,7 +67,7 @@ export default function WhatsAppForm() {
           </label>
 
           <label className="flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4a4152]">
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">
               Telefone / WhatsApp
             </span>
             <input
@@ -85,7 +81,7 @@ export default function WhatsAppForm() {
           </label>
 
           <label className="flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4a4152]">
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">
               Queixa principal
             </span>
             <textarea
@@ -99,7 +95,7 @@ export default function WhatsAppForm() {
           </label>
 
           <label className="flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4a4152]">
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">
               Melhor horário para retorno
             </span>
             <input
@@ -113,12 +109,13 @@ export default function WhatsAppForm() {
 
           <button
             type="submit"
-            className="btn-champagne mt-2 inline-flex items-center justify-center gap-3 px-8 py-3 text-sm font-semibold uppercase tracking-[0.18em]"
+            className="btn-champagne mt-2 inline-flex h-12 items-center justify-center gap-3 px-8"
           >
             Enviar pelo WhatsApp
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>
+        </Reveal>
       </div>
     </section>
   );

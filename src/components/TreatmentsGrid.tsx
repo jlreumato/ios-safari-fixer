@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { treatments } from "@/data/treatments";
 import { useIsMobile } from "@/hooks/use-mobile";
+import Reveal from "@/components/fx/Reveal";
 
 /**
  * Tetris-style horizontal encaixe:
@@ -65,16 +66,20 @@ export default function TreatmentsGrid() {
       </svg>
 
       {/* Intro */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 lg:pt-28 pb-10 text-center">
-        <p className="text-base font-semibold uppercase tracking-[0.22em] text-primary sm:text-xs">
-          Tratamentos
-        </p>
-        <h2 className="mt-3 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-          Cuidado para cada condição
-        </h2>
-        <p className="mt-5 mx-auto max-w-2xl text-muted-foreground text-lg leading-relaxed sm:text-base">
-          Atendimento humanizado e baseado em evidências nas principais áreas da reumatologia.
-        </p>
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 text-center sm:px-6 lg:px-8 lg:pt-28">
+        <Reveal>
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold-deep">Tratamentos</p>
+        </Reveal>
+        <Reveal variant="mask" className="mt-5">
+          <h2 className="text-balance font-display text-[clamp(2.25rem,6vw,4rem)] font-normal leading-[1.05] tracking-tight text-ink">
+            Cuidado para cada <span className="italic text-gold">condição</span>
+          </h2>
+        </Reveal>
+        <Reveal delay={0.15}>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
+            Atendimento humanizado e baseado em evidências nas principais áreas da reumatologia.
+          </p>
+        </Reveal>
       </div>
 
       {/* Mobile — 3D stacked cards driven by scroll */}

@@ -12,6 +12,9 @@ import Tratamentos from "./pages/Tratamentos.tsx";
 import Transformador from "./pages/Transformador.tsx";
 import RouteLoader from "./components/RouteLoader.tsx";
 import ScrollToTop from "./components/ScrollToTop.tsx";
+import ShaderBackdrop from "./components/fx/ShaderBackdrop.tsx";
+import ScrollProgress from "./components/fx/ScrollProgress.tsx";
+import PointerGlow from "./components/fx/PointerGlow.tsx";
 
 
 
@@ -20,6 +23,9 @@ const queryClient = new QueryClient();
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
+      <ShaderBackdrop />
+      <ScrollProgress />
+      <PointerGlow />
       <Toaster />
       <Sonner />
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>

@@ -80,7 +80,7 @@ export default function CTASection() {
         >
           <Button
             size="lg"
-            className="btn-champagne btn-glow-ring gap-3 px-12 py-7 text-base sm:text-lg active:scale-[0.97]"
+            className="btn-champagne btn-glow-ring gap-3 px-12 py-7"
           >
             <WhatsAppIcon size={22} />
             <RollingText>Agendar pelo WhatsApp</RollingText>

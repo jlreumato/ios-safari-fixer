@@ -6,6 +6,7 @@ import recepcao from "@/assets/clinic/recepcao.jpg.asset.json";
 import consultorio from "@/assets/clinic/consultorio.jpg.asset.json";
 import consultorioDetalhe from "@/assets/clinic/consultorio-detalhe.jpg.asset.json";
 import { useInView } from "@/hooks/useInView";
+import Reveal from "@/components/fx/Reveal";
 
 interface ClinicLocation {
   id: string;
@@ -239,12 +240,11 @@ export default function Clinic() {
               Locais de Atendimento
             </p>
           </div>
-          <h2
-            className="mt-7 text-balance text-[clamp(2.25rem,6vw,4.25rem)] font-normal leading-[1.05] tracking-tight text-[#2a2233]"
-            style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-          >
-            Onde você será <span className="italic text-[#a3813c]">acolhida</span>
-          </h2>
+          <Reveal variant="mask" className="mt-7">
+            <h2 className="text-balance font-display text-[clamp(2.25rem,6vw,4.25rem)] font-normal leading-[1.05] tracking-tight text-ink">
+              Onde você será <span className="italic text-gold">acolhida</span>
+            </h2>
+          </Reveal>
         </div>
 
 
@@ -255,10 +255,10 @@ export default function Clinic() {
               <button
                 key={loc.id}
                 onClick={() => setActiveTab(i)}
-                className={`border px-6 py-3 text-sm font-semibold uppercase tracking-[0.24em] transition-all duration-200 ${
+                className={`rounded-sm border px-6 py-3 text-sm font-medium uppercase tracking-[0.24em] transition-[color,background-color,border-color,box-shadow] duration-200 ${
                   activeTab === i
-                    ? "border-[#a3813c] bg-[#a3813c]/[0.08] text-[#a3813c]"
-                    : "border-[#2a2233]/12 text-muted-foreground hover:border-[#a3813c]/50 hover:text-foreground"
+                    ? "border-ink bg-ink text-champagne shadow-[0_14px_30px_-16px_hsl(var(--ink)/0.7)]"
+                    : "border-ink/15 bg-white/50 text-ink-soft hover:border-gold hover:text-ink"
                 }`}
               >
                 {loc.name}

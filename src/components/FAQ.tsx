@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from "react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { useInView } from "@/hooks/useInView";
+import Reveal from "@/components/fx/Reveal";
 
 const faqs = [
   {
@@ -27,121 +26,34 @@ const faqs = [
 ];
 
 export default function FAQ() {
-  const { ref: headerRef, inView: headerVisible } = useInView({ threshold: 0.2 });
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [revealed, setRevealed] = useState<boolean[]>(() => faqs.map(() => false));
-  const [activeIndex, setActiveIndex] = useState<number>(-1);
-
-  // Staggered reveal on scroll
-  useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    itemRefs.current.forEach((el, i) => {
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => {
-              setRevealed((prev) => {
-                if (prev[i]) return prev;
-                const next = [...prev];
-                next[i] = true;
-                return next;
-              });
-            }, i * 120);
-            obs.disconnect();
-          }
-        },
-        { threshold: 0.2 }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-    return () => observers.forEach((o) => o.disconnect());
-  }, []);
-
-  // Highlight active (closest to viewport center)
-  useEffect(() => {
-    const onScroll = () => {
-      const centerY = window.innerHeight / 2;
-      let closest = -1;
-      let closestDist = Infinity;
-      itemRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-        const mid = rect.top + rect.height / 2;
-        const d = Math.abs(mid - centerY);
-        if (d < closestDist) {
-          closestDist = d;
-          closest = i;
-        }
-      });
-      setActiveIndex(closest);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
   return (
-    <section className="bg-secondary/50 py-28 lg:py-40">
+    <section className="py-28 lg:py-40">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <div
-          ref={headerRef}
-          className={`text-center transition-all duration-700 ease-out ${
-            headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-          }`}
-        >
-          <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#a3813c]">Dúvidas</p>
-          <h2
-            className="mt-6 text-balance text-[clamp(2.25rem,6vw,4rem)] font-normal leading-[1.05] tracking-tight text-[#2a2233]"
-            style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-          >
-            Perguntas Frequentes
-          </h2>
+        <div className="text-center">
+          <Reveal>
+            <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold-deep">Dúvidas</p>
+          </Reveal>
+          <Reveal variant="mask" className="mt-6">
+            <h2 className="text-balance font-display text-[clamp(2.25rem,6vw,4rem)] font-normal leading-[1.05] tracking-tight text-ink">
+              Perguntas <span className="italic text-gold">Frequentes</span>
+            </h2>
+          </Reveal>
         </div>
 
-        <Accordion type="single" collapsible className="mt-16">
-
-          {faqs.map((f, i) => {
-            const isActive = activeIndex === i;
-            const isRevealed = revealed[i];
-            return (
-              <div
-                key={i}
-                ref={(el) => {
-                  itemRefs.current[i] = el;
-                }}
-                className="transition-all duration-700 ease-out will-change-transform"
-                style={{
-                  opacity: isRevealed ? (activeIndex === -1 ? 1 : isActive ? 1 : 0.55) : 0,
-                  transform: isRevealed
-                    ? `translateY(0) scale(${isActive ? 1.02 : 1})`
-                    : "translateY(24px)",
-                }}
-              >
-                <AccordionItem
-                  value={`faq-${i}`}
-                  className={`border-border/60 transition-colors duration-500 ${
-                    isActive ? "border-primary/40" : ""
-                  }`}
-                >
-                  <AccordionTrigger className="text-left text-xl lg:text-2xl font-medium text-foreground hover:no-underline hover:text-primary">
-                    {f.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-lg lg:text-xl font-light leading-relaxed text-muted-foreground">
-                    {f.a}
-                  </AccordionContent>
-                </AccordionItem>
-              </div>
-            );
-          })}
+        <Accordion type="single" collapsible className="mt-16 flex flex-col gap-4">
+          {faqs.map((f, i) => (
+            <Reveal key={f.q} delay={i * 0.08}>
+              <AccordionItem value={`faq-${i}`} className="glass-card px-6 sm:px-8">
+                <AccordionTrigger className="py-6 text-left font-display text-2xl font-medium text-ink hover:text-gold-deep hover:no-underline lg:text-[1.75rem]">
+                  {f.q}
+                </AccordionTrigger>
+                <AccordionContent className="pb-7 text-base font-light leading-relaxed text-ink-soft lg:text-lg">
+                  {f.a}
+                </AccordionContent>
+              </AccordionItem>
+            </Reveal>
+          ))}
         </Accordion>
-
       </div>
     </section>
   );

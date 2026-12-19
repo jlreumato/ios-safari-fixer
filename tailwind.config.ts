@@ -14,7 +14,16 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        display: ["'Cormorant Garamond'", "Georgia", "serif"],
+        sans: ["'DM Sans'", "system-ui", "sans-serif"],
+      },
       colors: {
+        ink: { DEFAULT: "hsl(var(--ink))", soft: "hsl(var(--ink-soft))" },
+        gold: { DEFAULT: "hsl(var(--gold))", deep: "hsl(var(--gold-deep))" },
+        champagne: "hsl(var(--champagne))",
+        lilac: "hsl(var(--lilac))",
+        paper: "hsl(var(--paper))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
